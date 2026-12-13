@@ -85,6 +85,8 @@ Revenue Operations (RevOps) pipelines rely on continuous webhook and API synchro
 
 
 ## 📁 Project Structure
+
+```
 Vectrix-OS-RevOps/
 ├── index.html          # Application entry HTML
 ├── package.json        # Project dependencies & npm scripts
@@ -96,7 +98,7 @@ Vectrix-OS-RevOps/
 ├── .gitignore          # Git ignore rules
 └── LICENSE             # MIT License
 
-
+```
 
 ----- 
 
