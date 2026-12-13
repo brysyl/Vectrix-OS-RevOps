@@ -1,0 +1,285 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+/*
+ * Vectrix OS — cyber-executive console tokens.
+ *
+ * NOTE ON PALETTE: design-system/MASTER.md was generated for the wrong
+ * industry (a "Podcast Platform") and returned a mid-blue background plus a
+ * green accent. The user explicitly specified a near-black #0A0B0D base,
+ * glass panels, and a lime-cyan accent, and reserved red/green STRICTLY for
+ * the JSON diff and proof states. The user's explicit choices win — the
+ * tokens below are the deliberate deviation, recorded in MASTER.md.
+ */
+@theme {
+  --font-sans: "Space Grotesk", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-heading: "Space Grotesk", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Surfaces — near-black, closely stepped */
+  --color-background: #0a0b0d;
+  --color-surface: #101216;
+  --color-surface-raised: #16191f;
+  --color-foreground: #e9ebef;
+  --color-muted: #8b95a6;
+  --color-muted-strong: #b3bccb;
+
+  /* Accent — lime-cyan. LIVE / ACTIVE states only. */
+  --color-primary: #7df9d0;
+  --color-on-primary: #05231c;
+  --color-accent: #7df9d0;
+  --color-accent-dim: #1d4a40;
+  --color-live: #35e0b0;
+
+  /* Amber — DEGRADED / SIMULATION modes only. */
+  --color-sim: #f5b544;
+  --color-sim-dim: #4d3a17;
+
+  /* RESERVED: JSON diff + proof states only. Never used for trends or chrome. */
+  --color-add: #3fb950;
+  --color-remove: #f85149;
+
+  --color-border: #ffffff14;
+  --color-border-strong: #ffffff29;
+  --color-ring: #7df9d0;
+
+  --radius-panel: 10px;
+
+  --animate-live-pulse: livePulse 1.7s ease-in-out infinite;
+  --animate-log-in: logIn 240ms ease-out both;
+  --animate-rise: rise 220ms ease-out both;
+  --animate-scan: scan 1.5s linear infinite;
+  --animate-shimmer: shimmer 1.6s linear infinite;
+  /* Overlay + toast motion. Entrances can take their time; exits are snappier
+     because dismissed UI should get out of the way immediately. */
+  --animate-toast-in: toastIn 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-toast-out: toastOut 140ms ease-in both;
+  --animate-dialog-in: dialogIn 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-drawer-in: drawerIn 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-backdrop-in: backdropIn 150ms ease-out both;
+
+  @keyframes livePulse {
+    0%,
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.5;
+      transform: scale(0.82);
+    }
+  }
+  @keyframes logIn {
+    from {
+      opacity: 0;
+      transform: translateY(5px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @keyframes scan {
+    from {
+      transform: translateX(-110%);
+    }
+    to {
+      transform: translateX(410%);
+    }
+  }
+  @keyframes shimmer {
+    from {
+      background-position: -200% 0;
+    }
+    to {
+      background-position: 200% 0;
+    }
+  }
+  @keyframes toastIn {
+    from {
+      opacity: 0;
+      transform: translateY(8px) scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+  @keyframes toastOut {
+    from {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+    to {
+      opacity: 0;
+      transform: translateY(6px) scale(0.99);
+    }
+  }
+  /* The dialog is centred with a translate, so the keyframes must carry that
+     translate through — never animate it to `transform: none`. */
+  @keyframes dialogIn {
+    from {
+      opacity: 0;
+      transform: translate(-50%, -48%) scale(0.97);
+    }
+    to {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+  }
+  @keyframes drawerIn {
+    from {
+      opacity: 0;
+      transform: translateX(18px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+  @keyframes backdropIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /*
+   * Visible focus everywhere. Never remove focus outlines — the approval gate
+   * and the keys drawer are both fully keyboard operable.
+   */
+  :focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+    /*
+     * Deliberately no border-radius here. The outline already follows whatever
+     * radius the element has, and declaring one would snap every focused card
+     * from 6px to 3px the moment a keyboard user arrows through a list.
+     */
+  }
+
+  ::selection {
+    background: #7df9d033;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #ffffff1f;
+    border-radius: 99px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #ffffff33;
+    background-clip: content-box;
+  }
+}
+
+/*
+ * Reduced motion: remove MOVEMENT, keep gentle fades. Blanket-zeroing every
+ * animation would also kill comprehension-aiding opacity transitions.
+ */
+@media (prefers-reduced-motion: reduce) {
+  .animate-log-in,
+  .animate-rise,
+  .animate-scan {
+    animation: none !important;
+    transform: none !important;
+  }
+  /*
+   * Overlays and toasts keep a gentle fade but lose their movement. These must
+   * NOT be given `transform: none` — the dialog is centred with a translate, so
+   * zeroing transform would shove it off-centre.
+   */
+  .animate-toast-in,
+  .animate-dialog-in,
+  .animate-drawer-in,
+  .animate-backdrop-in {
+    animation: fadeOnly 150ms ease-out both !important;
+  }
+  .animate-toast-out {
+    animation: fadeOut 120ms ease-in both !important;
+  }
+  /* A spinner's motion IS its meaning, so swap it for an opacity pulse
+     rather than freezing it into an ambiguous static glyph. */
+  .animate-spin {
+    animation: livePulseOpacity 1.6s ease-in-out infinite !important;
+  }
+  .animate-live-pulse {
+    animation: livePulseOpacity 2.4s ease-in-out infinite !important;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 120ms !important;
+  }
+}
+
+@keyframes livePulseOpacity {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+/* Fade-only twins of the overlay animations, for reduced-motion. */
+@keyframes fadeOnly {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+/* Hairline grid backdrop for the console shell. Static, no motion. */
+.console-grid {
+  background-image:
+    linear-gradient(to right, #ffffff08 1px, transparent 1px),
+    linear-gradient(to bottom, #ffffff08 1px, transparent 1px);
+  background-size: 64px 64px;
+}
